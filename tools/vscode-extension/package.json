@@ -1,0 +1,103 @@
+{
+  "name": "microapp-extension",
+  "displayName": "MicroApp Developer Tools",
+  "description": "MicroApp 小程序开发工具，提供语法高亮、智能提示、代码片段等功能",
+  "version": "1.0.0",
+  "publisher": "microapp",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:wxml",
+    "onLanguage:wxss",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onView:microapp-sidebar"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "wxml",
+        "aliases": ["WXML", "wxml"],
+        "extensions": [".wxml"],
+        "configuration": "./syntax/wxml.configuration.json"
+      },
+      {
+        "id": "wxss",
+        "aliases": ["WXSS", "wxss"],
+        "extensions": [".wxss"],
+        "configuration": "./syntax/wxss.configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "wxml",
+        "scopeName": "text.wxml",
+        "path": "./syntax/wxml.tmLanguage.json"
+      },
+      {
+        "language": "wxss",
+        "scopeName": "source.wxss",
+        "path": "./syntax/wxss.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "wxml",
+        "path": "./snippets/wxml.json"
+      },
+      {
+        "language": "wxss",
+        "path": "./snippets/wxss.json"
+      },
+      {
+        "language": "javascript",
+        "path": "./snippets/javascript.json"
+      },
+      {
+        "language": "typescript",
+        "path": "./snippets/javascript.json"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "microapp-explorer",
+          "title": "MicroApp",
+          "icon": "./images/icon.png"
+        }
+      ]
+    },
+    "views": {
+      "microapp-explorer": [
+        {
+          "id": "microapp-sidebar",
+          "name": "小程序结构",
+          "icon": "./images/icon.png"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "microapp.refreshSidebar",
+        "title": "MicroApp: 刷新侧边栏"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.70.0",
+    "@types/node": "^16.11.7",
+    "typescript": "^4.5.4"
+  }
+}

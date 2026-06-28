@@ -1,0 +1,35 @@
+{
+  "name": "@microapp/cli",
+  "version": "1.0.0",
+  "description": "MicroApp CLI - 小程序开发工具",
+  "main": "dist/index.js",
+  "bin": {
+    "microapp": "dist/index.js",
+    "mp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc && npm run copy-templates",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "copy-templates": "cp -r src/templates dist/templates"
+  },
+  "dependencies": {
+    "commander": "^11.1.0",
+    "inquirer": "^8.2.6",
+    "chalk": "^4.1.2",
+    "ora": "^5.4.1",
+    "fs-extra": "^11.2.0",
+    "fast-glob": "^3.3.2",
+    "archiver": "^6.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/fs-extra": "^11.0.4",
+    "@types/archiver": "^6.0.2",
+    "@types/inquirer": "^8.2.10",
+    "typescript": "^5.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

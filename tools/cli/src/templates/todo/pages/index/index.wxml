@@ -1,0 +1,69 @@
+<view class="container">
+  <view class="header">
+    <text class="title">待办事项</text>
+    <text class="subtitle">共 {{todos.length}} 项，{{remainingCount}} 项待完成</text>
+  </view>
+
+  <view class="input-section">
+    <input
+      class="input"
+      placeholder="添加新的待办事项..."
+      value="{{inputValue}}"
+      bindinput="onInputChange"
+      bindconfirm="addTodo"
+      confirm-type="done"
+    />
+    <button class="add-btn" bindtap="addTodo">添加</button>
+  </view>
+
+  <view class="filters">
+    <view
+      class="filter-item {{filter === 'all' ? 'active' : ''}}"
+      data-filter="all"
+      bindtap="setFilter"
+    >
+      全部
+    </view>
+    <view
+      class="filter-item {{filter === 'active' ? 'active' : ''}}"
+      data-filter="active"
+      bindtap="setFilter"
+    >
+      待完成
+    </view>
+    <view
+      class="filter-item {{filter === 'completed' ? 'active' : ''}}"
+      data-filter="completed"
+      bindtap="setFilter"
+    >
+      已完成
+    </view>
+  </view>
+
+  <view class="todo-list">
+    <block wx:for="{{todos}}" wx:key="id" wx:if="{{filter === 'all' || (filter === 'active' && !item.completed) || (filter === 'completed' && item.completed)}}">
+      <view class="todo-item {{item.completed ? 'completed' : ''}}">
+        <view class="todo-checkbox" data-id="{{item.id}}" bindtap="toggleTodo">
+          <text wx:if="{{item.completed}}" class="check-icon">✓</text>
+        </view>
+        <text class="todo-text">{{item.text}}</text>
+        <view class="delete-btn" data-id="{{item.id}}" bindtap="deleteTodo">
+          <text class="delete-icon">×</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="footer" wx:if="{{todos.length > 0}}">
+    <text class="footer-text">剩余 {{remainingCount}} 项</text>
+    <text class="clear-btn" bindtap="clearCompleted" wx:if="{{completedCount > 0}}">
+      清除已完成
+    </text>
+  </view>
+
+  <view class="empty-state" wx:if="{{todos.length === 0}}">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">暂无待办事项</text>
+    <text class="empty-hint">在上方输入框添加你的第一个待办</text>
+  </view>
+</view>

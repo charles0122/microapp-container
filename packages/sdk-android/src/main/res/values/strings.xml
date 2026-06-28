@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MicroApp SDK</string>
+    <string name="applet_store">小程序商店</string>
+    <string name="loading">加载中...</string>
+    <string name="error">错误</string>
+    <string name="retry">重试</string>
+    <string name="load_error">加载失败，请重试</string>
+    <string name="content_loaded">内容已加载</string>
+    <string name="add_todo_hint">添加新的待办事项</string>
+    <string name="add">添加</string>
+    <string name="delete">删除</string>
+    <string name="stats_title">数据统计</string>
+    <string name="total">总计</string>
+    <string name="completed">已完成</string>
+    <string name="pending">待完成</string>
+    <string name="completion_rate">完成率</string>
+    <string name="user_avatar">用户头像</string>
+    <string name="default_username">Todo用户</string>
+    <string name="mine_tip">查看和管理您的待办事项</string>
+    <string name="clear_data">清除数据</string>
+    <string name="about">关于</string>
+    <string name="applet_icon">小程序图标</string>
+</resources>

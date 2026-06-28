@@ -1,0 +1,7 @@
+<view class="container">
+  <text class="title">{{message}}</text>
+  <view class="card">
+    <text class="count">点击次数: {{count}}</text>
+    <button class="btn" bindtap="handleClick">点击我</button>
+  </view>
+</view>

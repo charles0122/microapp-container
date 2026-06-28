@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MicroApp Demo</string>
+    <string name="demo_subtitle">小程序容器 SDK 示例应用</string>
+    <string name="launch_todo">启动 Todo 小程序</string>
+    <string name="launch_demo">启动示例小程序</string>
+    <string name="open_store">打开小程序商店</string>
+    <string name="preload_applet">预加载小程序</string>
+    <string name="clear_cache">清除缓存</string>
+    <string name="sdk_info">MicroApp SDK v1.0.0\nPowered by Kotlin</string>
+</resources>

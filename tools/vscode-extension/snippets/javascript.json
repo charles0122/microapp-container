@@ -1,0 +1,446 @@
+{
+  "Page 页面模板": {
+    "prefix": "page",
+    "body": [
+      "Page({",
+      "  data: {",
+      "    $0",
+      "  },",
+      "",
+      "  onLoad(options) {",
+      "    console.log('页面加载', options);",
+      "  },",
+      "",
+      "  onShow() {",
+      "    console.log('页面显示');",
+      "  },",
+      "",
+      "  onReady() {",
+      "    console.log('页面初次渲染完成');",
+      "  },",
+      "",
+      "  onHide() {",
+      "    console.log('页面隐藏');",
+      "  },",
+      "",
+      "  onUnload() {",
+      "    console.log('页面卸载');",
+      "  },",
+      "",
+      "  onPullDownRefresh() {",
+      "    console.log('下拉刷新');",
+      "  },",
+      "",
+      "  onReachBottom() {",
+      "    console.log('触底加载');",
+      "  },",
+      "",
+      "  onShareAppMessage() {",
+      "    return {",
+      "      title: '分享标题',",
+      "      path: '/pages/index/index'",
+      "    };",
+      "  }",
+      "});"
+    ],
+    "description": "Page 页面完整模板"
+  },
+  "Component 组件模板": {
+    "prefix": "component",
+    "body": [
+      "Component({",
+      "  properties: {",
+      "    ${1:propName}: {",
+      "      type: ${2:String},",
+      "      value: ${3:''}",
+      "    }",
+      "  },",
+      "",
+      "  data: {",
+      "    $0",
+      "  },",
+      "",
+      "  methods: {",
+      "    ${4:onTap}() {",
+      "      console.log('点击事件');",
+      "    }",
+      "  }",
+      "});"
+    ],
+    "description": "Component 组件模板"
+  },
+  "App 入口模板": {
+    "prefix": "app",
+    "body": [
+      "App({",
+      "  onLaunch() {",
+      "    console.log('小程序启动');",
+      "  },",
+      "",
+      "  onShow() {",
+      "    console.log('小程序显示');",
+      "  },",
+      "",
+      "  onHide() {",
+      "    console.log('小程序隐藏');",
+      "  },",
+      "",
+      "  globalData: {",
+      "    $0",
+      "  }",
+      "});"
+    ],
+    "description": "App 入口文件模板"
+  },
+  "wx.request 请求": {
+    "prefix": "request",
+    "body": [
+      "wx.request({",
+      "  url: '${1:https://api.example.com}',",
+      "  method: '${2:GET}',",
+      "  data: {",
+      "    $0",
+      "  },",
+      "  success: (res) => {",
+      "    console.log('请求成功', res.data);",
+      "  },",
+      "  fail: (err) => {",
+      "    console.error('请求失败', err);",
+      "  },",
+      "  complete: () => {",
+      "    console.log('请求完成');",
+      "  }",
+      "});"
+    ],
+    "description": "wx.request 网络请求"
+  },
+  "wx.setStorage 存储": {
+    "prefix": "setstorage",
+    "body": [
+      "wx.setStorage({",
+      "  key: '${1:key}',",
+      "  data: ${2:value},",
+      "  success: () => {",
+      "    console.log('存储成功');",
+      "  }",
+      "});"
+    ],
+    "description": "wx.setStorage 存储数据"
+  },
+  "wx.setStorageSync 同步存储": {
+    "prefix": "setstoragesync",
+    "body": [
+      "wx.setStorageSync('${1:key}', ${2:value});"
+    ],
+    "description": "wx.setStorageSync 同步存储数据"
+  },
+  "wx.getStorage 读取": {
+    "prefix": "getstorage",
+    "body": [
+      "wx.getStorage({",
+      "  key: '${1:key}',",
+      "  success: (res) => {",
+      "    console.log(res.data);",
+      "  }",
+      "});"
+    ],
+    "description": "wx.getStorage 读取数据"
+  },
+  "wx.getStorageSync 同步读取": {
+    "prefix": "getstoragesync",
+    "body": [
+      "const ${1:data} = wx.getStorageSync('${2:key}');"
+    ],
+    "description": "wx.getStorageSync 同步读取数据"
+  },
+  "wx.showToast 提示": {
+    "prefix": "toast",
+    "body": [
+      "wx.showToast({",
+      "  title: '${1:提示内容}',",
+      "  icon: '${2:success}',",
+      "  duration: ${3:2000}",
+      "});"
+    ],
+    "description": "wx.showToast 消息提示"
+  },
+  "wx.showLoading 加载": {
+    "prefix": "loading",
+    "body": [
+      "wx.showLoading({",
+      "  title: '${1:加载中...}',",
+      "  mask: true",
+      "});"
+    ],
+    "description": "wx.showLoading 加载提示"
+  },
+  "wx.hideLoading 隐藏加载": {
+    "prefix": "hideloading",
+    "body": [
+      "wx.hideLoading();"
+    ],
+    "description": "wx.hideLoading 隐藏加载提示"
+  },
+  "wx.showModal 弹窗": {
+    "prefix": "modal",
+    "body": [
+      "wx.showModal({",
+      "  title: '${1:提示}',",
+      "  content: '${2:这是弹窗内容}',",
+      "  success: (res) => {",
+      "    if (res.confirm) {",
+      "      console.log('用户点击确定');",
+      "    } else if (res.cancel) {",
+      "      console.log('用户点击取消');",
+      "    }",
+      "  }",
+      "});"
+    ],
+    "description": "wx.showModal 模态对话框"
+  },
+  "wx.navigateTo 跳转": {
+    "prefix": "navigate",
+    "body": [
+      "wx.navigateTo({",
+      "  url: '${1:/pages/detail/detail}',",
+      "  success: () => {",
+      "    console.log('跳转成功');",
+      "  }",
+      "});"
+    ],
+    "description": "wx.navigateTo 页面跳转"
+  },
+  "wx.navigateBack 返回": {
+    "prefix": "back",
+    "body": [
+      "wx.navigateBack({",
+      "  delta: ${1:1}",
+      "});"
+    ],
+    "description": "wx.navigateBack 返回上一页"
+  },
+  "wx.redirectTo 重定向": {
+    "prefix": "redirect",
+    "body": [
+      "wx.redirectTo({",
+      "  url: '${1:/pages/index/index}'",
+      "});"
+    ],
+    "description": "wx.redirectTo 重定向"
+  },
+  "wx.switchTab 切换Tab": {
+    "prefix": "switchtab",
+    "body": [
+      "wx.switchTab({",
+      "  url: '${1:/pages/index/index}'",
+      "});"
+    ],
+    "description": "wx.switchTab 切换 TabBar"
+  },
+  "wx.reLaunch 重启": {
+    "prefix": "relaunch",
+    "body": [
+      "wx.reLaunch({",
+      "  url: '${1:/pages/index/index}'",
+      "});"
+    ],
+    "description": "wx.reLaunch 关闭所有页面重新打开"
+  },
+  "wx.getSystemInfo 系统信息": {
+    "prefix": "sysinfo",
+    "body": [
+      "wx.getSystemInfo({",
+      "  success: (res) => {",
+      "    console.log('系统信息', res);",
+      "  }",
+      "});"
+    ],
+    "description": "wx.getSystemInfo 获取系统信息"
+  },
+  "wx.getSystemInfoSync 同步系统信息": {
+    "prefix": "sysinfosync",
+    "body": [
+      "const sysInfo = wx.getSystemInfoSync();"
+    ],
+    "description": "wx.getSystemInfoSync 同步获取系统信息"
+  },
+  "setData 设置数据": {
+    "prefix": "setdata",
+    "body": [
+      "this.setData({",
+      "  ${1:key}: ${2:value}",
+      "});"
+    ],
+    "description": "setData 设置页面数据"
+  },
+  "事件处理函数": {
+    "prefix": "handler",
+    "body": [
+      "${1:onEvent}(e) {",
+      "  console.log('${1:onEvent}', e);",
+      "  $0",
+      "}"
+    ],
+    "description": "事件处理函数模板"
+  },
+  "Promise 封装 wx 接口": {
+    "prefix": "promisify",
+    "body": [
+      "function promisify(fn) {",
+      "  return function (obj = {}) {",
+      "    return new Promise((resolve, reject) => {",
+      "      obj.success = (res) => resolve(res);",
+      "      obj.fail = (err) => reject(err);",
+      "      fn(obj);",
+      "    });",
+      "  };",
+      "}"
+    ],
+    "description": "Promise 化微信小程序 API"
+  },
+  "utils/util.js 工具函数": {
+    "prefix": "util",
+    "body": [
+      "const formatTime = date => {",
+      "  const year = date.getFullYear();",
+      "  const month = date.getMonth() + 1;",
+      "  const day = date.getDate();",
+      "  const hour = date.getHours();",
+      "  const minute = date.getMinutes();",
+      "  const second = date.getSeconds();",
+      "",
+      "  return `${year}-${formatNumber(month)}-${formatNumber(day)} ${formatNumber(hour)}:${formatNumber(minute)}:${formatNumber(second)}`;",
+      "};",
+      "",
+      "const formatNumber = n => {",
+      "  n = n.toString();",
+      "  return n[1] ? n : `0${n}`;",
+      "};",
+      "",
+      "module.exports = {",
+      "  formatTime",
+      "};"
+    ],
+    "description": "常用工具函数"
+  },
+  "wx.login 登录": {
+    "prefix": "login",
+    "body": [
+      "wx.login({",
+      "  success: (res) => {",
+      "    if (res.code) {",
+      "      console.log('登录凭证', res.code);",
+      "    } else {",
+      "      console.log('登录失败', res.errMsg);",
+      "    }",
+      "  }",
+      "});"
+    ],
+    "description": "wx.login 登录接口"
+  },
+  "wx.chooseImage 选择图片": {
+    "prefix": "chooseimage",
+    "body": [
+      "wx.chooseImage({",
+      "  count: ${1:1},",
+      "  sizeType: ['original', 'compressed'],",
+      "  sourceType: ['album', 'camera'],",
+      "  success: (res) => {",
+      "    console.log(res.tempFilePaths);",
+      "  }",
+      "});"
+    ],
+    "description": "wx.chooseImage 选择图片"
+  },
+  "wx.previewImage 预览图片": {
+    "prefix": "previewimage",
+    "body": [
+      "wx.previewImage({",
+      "  current: '${1:currentImage}',",
+      "  urls: ${2:imageList}",
+      "});"
+    ],
+    "description": "wx.previewImage 预览图片"
+  },
+  "wx.uploadFile 上传文件": {
+    "prefix": "upload",
+    "body": [
+      "wx.uploadFile({",
+      "  url: '${1:https://api.example.com/upload}',",
+      "  filePath: '${2:/path/to/file}',",
+      "  name: '${3:file}',",
+      "  formData: {",
+      "    $0",
+      "  },",
+      "  success: (res) => {",
+      "    console.log('上传成功', res.data);",
+      "  },",
+      "  fail: (err) => {",
+      "    console.error('上传失败', err);",
+      "  }",
+      "});"
+    ],
+    "description": "wx.uploadFile 上传文件"
+  },
+  "wx.downloadFile 下载文件": {
+    "prefix": "download",
+    "body": [
+      "wx.downloadFile({",
+      "  url: '${1:https://example.com/file}',",
+      "  success: (res) => {",
+      "    console.log('下载成功', res.tempFilePath);",
+      "  },",
+      "  fail: (err) => {",
+      "    console.error('下载失败', err);",
+      "  }",
+      "});"
+    ],
+    "description": "wx.downloadFile 下载文件"
+  },
+  "wx.scanCode 扫码": {
+    "prefix": "scan",
+    "body": [
+      "wx.scanCode({",
+      "  success: (res) => {",
+      "    console.log('扫码结果', res.result);",
+      "  }",
+      "});"
+    ],
+    "description": "wx.scanCode 扫码"
+  },
+  "wx.vibrateShort 短震动": {
+    "prefix": "vibrate",
+    "body": [
+      "wx.vibrateShort();"
+    ],
+    "description": "wx.vibrateShort 短震动"
+  },
+  "wx.setNavigationBarTitle 设置标题": {
+    "prefix": "settitle",
+    "body": [
+      "wx.setNavigationBarTitle({",
+      "  title: '${1:页面标题}'",
+      "});"
+    ],
+    "description": "wx.setNavigationBarTitle 设置导航栏标题"
+  },
+  "wx.showTabBarRedDot 显示红点": {
+    "prefix": "reddot",
+    "body": [
+      "wx.showTabBarRedDot({",
+      "  index: ${1:0}",
+      "});"
+    ],
+    "description": "wx.showTabBarRedDot 显示 TabBar 红点"
+  },
+  "wx.setTabBarBadge 设置角标": {
+    "prefix": "badge",
+    "body": [
+      "wx.setTabBarBadge({",
+      "  index: ${1:0},",
+      "  text: '${2:99}'",
+      "});"
+    ],
+    "description": "wx.setTabBarBadge 设置 TabBar 角标"
+  }
+}

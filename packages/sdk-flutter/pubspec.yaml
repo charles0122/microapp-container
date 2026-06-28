@@ -1,0 +1,48 @@
+name: microapp_flutter
+description: MicroApp Container SDK for Flutter - 让Flutter应用集成小程序运行能力
+version: 1.0.0
+homepage: https://github.com/your-org/microapp-container
+repository: https://github.com/your-org/microapp-container
+issue_tracker: https://github.com/your-org/microapp-container/issues
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.0.0
+  path_provider: ^2.0.15
+  shared_preferences: ^2.2.0
+  crypto: ^3.0.3
+  convert: ^3.1.1
+  uuid: ^3.0.7
+  provider: ^6.0.5
+  dio: ^5.3.0
+  json_annotation: ^4.8.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+  build_runner: ^2.4.4
+  json_serializable: ^6.7.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.microapp.flutter
+        pluginClass: MicroappFlutterPlugin
+      ios:
+        pluginClass: MicroappFlutterPlugin
+      web:
+        pluginClass: MicroAppWebPlugin
+        fileName: src/web/microapp_web_plugin.dart
+
+topics:
+  - mini-program
+  - microapp
+  - sdk
+  - superapp

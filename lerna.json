@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "npmClient": "npm",
+  "useWorkspaces": true,
+  "packages": [
+    "packages/*",
+    "services/*",
+    "web/*",
+    "tools/*"
+  ],
+  "command": {
+    "publish": {
+      "allowBranch": ["main", "develop"],
+      "conventionalCommits": true,
+      "exact": true,
+      "message": "chore(release): publish %s"
+    },
+    "bootstrap": {
+      "hoist": true,
+      "nohoist": ["@microapp/**"]
+    },
+    "version": {
+      "allowBranch": "main",
+      "conventionalCommits": true,
+      "exact": true,
+      "gitRemote": "origin"
+    }
+  }
+}

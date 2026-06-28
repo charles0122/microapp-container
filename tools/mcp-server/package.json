@@ -1,0 +1,34 @@
+{
+  "name": "@microapp/mcp-server",
+  "version": "1.0.0",
+  "description": "MicroApp MCP Server - 让 AI Agent 能够与小程序项目交互",
+  "main": "dist/index.js",
+  "bin": {
+    "microapp-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "test": "node test.js"
+  },
+  "keywords": [
+    "microapp",
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "mini-program"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "vscode-languageserver": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

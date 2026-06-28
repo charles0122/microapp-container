@@ -1,0 +1,165 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "WXSS",
+  "scopeName": "source.wxss",
+  "fileTypes": ["wxss"],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#at-rules"
+    },
+    {
+      "include": "#selectors"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.wxss",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "patterns": [
+            {
+              "name": "constant.character.escape.wxss",
+              "match": "\\*"
+            }
+          ]
+        }
+      ]
+    },
+    "at-rules": {
+      "patterns": [
+        {
+          "name": "keyword.control.at-rule.wxss",
+          "match": "@(import|media|keyframes|font-face|supports|page)"
+        }
+      ]
+    },
+    "selectors": {
+      "patterns": [
+        {
+          "name": "entity.other.attribute-name.class.wxss",
+          "match": "\\.[a-zA-Z_][a-zA-Z0-9_-]*"
+        },
+        {
+          "name": "entity.other.attribute-name.id.wxss",
+          "match": "#[a-zA-Z_][a-zA-Z0-9_-]*"
+        },
+        {
+          "name": "entity.name.tag.wxss",
+          "match": "(?<![.#-])[a-zA-Z][a-zA-Z0-9]*(?=[\\s.,#>+~{:])"
+        },
+        {
+          "name": "punctuation.definition.selector.wxss",
+          "match": "[>+~]"
+        },
+        {
+          "name": "meta.property-list.wxss",
+          "begin": "\\{",
+          "end": "\\}",
+          "beginCaptures": {
+            "0": {"name": "punctuation.section.property-list.begin.wxss"}
+          },
+          "endCaptures": {
+            "0": {"name": "punctuation.section.property-list.end.wxss"}
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#properties"
+            }
+          ]
+        }
+      ]
+    },
+    "properties": {
+      "patterns": [
+        {
+          "name": "meta.property-name.wxss",
+          "match": "(-[a-zA-Z]+-)?[a-zA-Z][a-zA-Z-]*\\s*(?=:)",
+          "captures": {
+            "0": {"name": "support.type.property-name.wxss"}
+          }
+        },
+        {
+          "name": "punctuation.separator.key-value.wxss",
+          "match": ":"
+        },
+        {
+          "name": "meta.property-value.wxss",
+          "begin": "(?<=:)",
+          "end": ";|(?=\\})",
+          "endCaptures": {
+            "0": {"name": "punctuation.terminator.rule.wxss"}
+          },
+          "patterns": [
+            {
+              "include": "#property-values"
+            }
+          ]
+        }
+      ]
+    },
+    "property-values": {
+      "patterns": [
+        {
+          "name": "constant.numeric.wxss",
+          "match": "\\d*\\.?\\d+(px|em|rem|pt|pc|in|cm|mm|%|vh|vw|vmin|vmax|deg|rad|grad|turn|ms|s)?"
+        },
+        {
+          "name": "support.constant.color.wxss",
+          "match": "#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\\b"
+        },
+        {
+          "name": "support.constant.color.wxss",
+          "match": "\\b(rgba?|hsla?)\\s*\\(",
+          "end": "\\)",
+          "patterns": [
+            {
+              "include": "#property-values"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.double.wxss",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.wxss",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.wxss",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.wxss",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "keyword.other.unit.wxss",
+          "match": "!important"
+        },
+        {
+          "name": "support.constant.property-value.wxss",
+          "match": "\\b(bold|italic|underline|none|block|inline|inline-block|flex|grid|absolute|relative|fixed|static|sticky|left|right|center|top|bottom|auto|solid|dashed|dotted|hidden|visible|scroll|nowrap|wrap|row|column|space-between|space-around|flex-start|flex-end|baseline|stretch|contain|cover|repeat|no-repeat|repeat-x|repeat-y)\\b"
+        },
+        {
+          "name": "variable.other.wxss",
+          "match": "var\\(--[^)]+\\)"
+        }
+      ]
+    }
+  }
+}

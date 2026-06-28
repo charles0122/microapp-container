@@ -1,0 +1,163 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "WXML",
+  "scopeName": "text.wxml",
+  "fileTypes": ["wxml"],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#tags"
+    },
+    {
+      "include": "#entities"
+    },
+    {
+      "include": "#interpolation"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.wxml",
+          "begin": "<!--",
+          "end": "-->",
+          "patterns": [
+            {
+              "name": "constant.character.escape.wxml",
+              "match": "--"
+            }
+          ]
+        }
+      ]
+    },
+    "tags": {
+      "patterns": [
+        {
+          "name": "meta.tag.wxml",
+          "begin": "(<)([a-zA-Z][a-zA-Z0-9-]*)",
+          "beginCaptures": {
+            "1": {"name": "punctuation.definition.tag.begin.wxml"},
+            "2": {"name": "entity.name.tag.wxml"}
+          },
+          "end": "(>)",
+          "endCaptures": {
+            "1": {"name": "punctuation.definition.tag.end.wxml"}
+          },
+          "patterns": [
+            {
+              "include": "#tagAttributes"
+            },
+            {
+              "name": "punctuation.definition.tag.end.wxml",
+              "match": "/(?=>)"
+            }
+          ]
+        },
+        {
+          "name": "meta.tag.closing.wxml",
+          "begin": "(</)([a-zA-Z][a-zA-Z0-9-]*)",
+          "beginCaptures": {
+            "1": {"name": "punctuation.definition.tag.begin.wxml"},
+            "2": {"name": "entity.name.tag.wxml"}
+          },
+          "end": "(>)",
+          "endCaptures": {
+            "1": {"name": "punctuation.definition.tag.end.wxml"}
+          }
+        }
+      ]
+    },
+    "tagAttributes": {
+      "patterns": [
+        {
+          "name": "meta.attribute.wxml",
+          "begin": "(?<=[\\s/])([a-zA-Z_][a-zA-Z0-9_:-]*)(?=\\s|/>|>|=)",
+          "beginCaptures": {
+            "1": {"name": "entity.other.attribute-name.wxml"}
+          },
+          "end": "(?<=\\s|/>|>)|(?<==)",
+          "patterns": [
+            {
+              "begin": "(=)\\s*(\")",
+              "beginCaptures": {
+                "1": {"name": "punctuation.separator.key-value.wxml"},
+                "2": {"name": "string.quoted.double.wxml"}
+              },
+              "end": "(\")",
+              "endCaptures": {
+                "1": {"name": "string.quoted.double.wxml"}
+              },
+              "patterns": [
+                {
+                  "include": "#interpolation"
+                }
+              ]
+            },
+            {
+              "begin": "(=)\\s*(')",
+              "beginCaptures": {
+                "1": {"name": "punctuation.separator.key-value.wxml"},
+                "2": {"name": "string.quoted.single.wxml"}
+              },
+              "end": "(')",
+              "endCaptures": {
+                "1": {"name": "string.quoted.single.wxml"}
+              },
+              "patterns": [
+                {
+                  "include": "#interpolation"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "keyword.control.directive.wxml",
+          "match": "wx:[a-zA-Z]+(?=\\s|=|>|/>)"
+        }
+      ]
+    },
+    "entities": {
+      "patterns": [
+        {
+          "name": "constant.character.entity.wxml",
+          "match": "&([a-zA-Z0-9]+|#\\d+|#x[0-9a-fA-F]+);"
+        }
+      ]
+    },
+    "interpolation": {
+      "patterns": [
+        {
+          "name": "meta.interpolation.wxml",
+          "begin": "\\{\\{",
+          "end": "\\}\\}",
+          "beginCaptures": {
+            "0": {"name": "punctuation.definition.interpolation.begin.wxml"}
+          },
+          "endCaptures": {
+            "0": {"name": "punctuation.definition.interpolation.end.wxml"}
+          },
+          "patterns": [
+            {
+              "include": "#interpolation-variable"
+            },
+            {
+              "include": "#interpolation-operator"
+            }
+          ]
+        }
+      ]
+    },
+    "interpolation-variable": {
+      "name": "variable.other.wxml",
+      "match": "[a-zA-Z_][a-zA-Z0-9_]*"
+    },
+    "interpolation-operator": {
+      "name": "keyword.operator.wxml",
+      "match": "[+\\-*/%=<>!&|?:]+"
+    }
+  }
+}

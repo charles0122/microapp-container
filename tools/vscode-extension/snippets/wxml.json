@@ -1,0 +1,234 @@
+{
+  "view容器": {
+    "prefix": "view",
+    "body": [
+      "<view class=\"${1:container}\">",
+      "  $0",
+      "</view>"
+    ],
+    "description": "创建一个 view 视图容器"
+  },
+  "text文本": {
+    "prefix": "text",
+    "body": [
+      "<text>${1:文本内容}</text>"
+    ],
+    "description": "创建一个 text 文本组件"
+  },
+  "button按钮": {
+    "prefix": "button",
+    "body": [
+      "<button type=\"${1:default}\" bindtap=\"${2:onTap}\">",
+      "  ${3:按钮文字}",
+      "</button>"
+    ],
+    "description": "创建一个 button 按钮组件"
+  },
+  "image图片": {
+    "prefix": "image",
+    "body": [
+      "<image src=\"${1:/images/pic.png}\" mode=\"${2:aspectFit}\"></image>"
+    ],
+    "description": "创建一个 image 图片组件"
+  },
+  "input输入框": {
+    "prefix": "input",
+    "body": [
+      "<input placeholder=\"${1:请输入}\" bindinput=\"${2:onInput}\" value=\"{{${3:value}}}\" />"
+    ],
+    "description": "创建一个 input 输入框组件"
+  },
+  "textarea多行输入": {
+    "prefix": "textarea",
+    "body": [
+      "<textarea placeholder=\"${1:请输入内容}\" bindinput=\"${2:onInput}\" value=\"{{${3:value}}}\"></textarea>"
+    ],
+    "description": "创建一个 textarea 多行输入框组件"
+  },
+  "wx:for列表": {
+    "prefix": "wxfor",
+    "body": [
+      "<view wx:for=\"{{${1:list}}}\" wx:key=\"${2:id}\">",
+      "  ${3:{{item.name}}}",
+      "</view>"
+    ],
+    "description": "wx:for 列表渲染"
+  },
+  "wx:if条件": {
+    "prefix": "wxif",
+    "body": [
+      "<view wx:if=\"{{${1:condition}}}\">",
+      "  ${2:条件为真时显示}",
+      "</view>"
+    ],
+    "description": "wx:if 条件渲染"
+  },
+  "wx:if/wx:else条件": {
+    "prefix": "wxifelse",
+    "body": [
+      "<view wx:if=\"{{${1:condition}}}\">",
+      "  ${2:条件为真时显示}",
+      "</view>",
+      "<view wx:else>",
+      "  ${3:条件为假时显示}",
+      "</view>"
+    ],
+    "description": "wx:if / wx:else 条件渲染"
+  },
+  "bindtap点击事件": {
+    "prefix": "bindtap",
+    "body": [
+      "bindtap=\"${1:onTap}\""
+    ],
+    "description": "添加 bindtap 点击事件"
+  },
+  "scroll-view滚动视图": {
+    "prefix": "scrollview",
+    "body": [
+      "<scroll-view scroll-y=\"{{true}}\" style=\"height: ${1:300}px;\">",
+      "  $0",
+      "</scroll-view>"
+    ],
+    "description": "创建一个 scroll-view 滚动视图"
+  },
+  "swiper轮播": {
+    "prefix": "swiper",
+    "body": [
+      "<swiper indicator-dots=\"{{true}}\" autoplay=\"{{true}}\" circular=\"{{true}}\" interval=\"${1:3000}\" duration=\"${2:500}\">",
+      "  <swiper-item>",
+      "    <image src=\"${3:/images/1.jpg}\" mode=\"aspectFill\"></image>",
+      "  </swiper-item>",
+      "  <swiper-item>",
+      "    <image src=\"${4:/images/2.jpg}\" mode=\"aspectFill\"></image>",
+      "  </swiper-item>",
+      "</swiper>"
+    ],
+    "description": "创建一个 swiper 轮播组件"
+  },
+  "navigator页面跳转": {
+    "prefix": "navigator",
+    "body": [
+      "<navigator url=\"${1:/pages/detail/detail?id=}\" open-type=\"${2:navigate}\">",
+      "  ${3:点击跳转}",
+      "</navigator>"
+    ],
+    "description": "创建一个 navigator 页面跳转组件"
+  },
+  "form表单": {
+    "prefix": "form",
+    "body": [
+      "<form bindsubmit=\"${1:onSubmit}\" bindreset=\"${2:onReset}\">",
+      "  $0",
+      "  <button form-type=\"submit\">提交</button>",
+      "  <button form-type=\"reset\">重置</button>",
+      "</form>"
+    ],
+    "description": "创建一个 form 表单组件"
+  },
+  "switch开关": {
+    "prefix": "switch",
+    "body": [
+      "<switch checked=\"{{${1:checked}}}\" bindchange=\"${2:onChange}\" />"
+    ],
+    "description": "创建一个 switch 开关组件"
+  },
+  "checkbox复选框": {
+    "prefix": "checkbox",
+    "body": [
+      "<checkbox-group bindchange=\"${1:onChange}\">",
+      "  <label wx:for=\"{{${2:items}}}\" wx:key=\"value\">",
+      "    <checkbox value=\"{{item.value}}\" checked=\"{{item.checked}}\" />",
+      "    {{item.name}}",
+      "  </label>",
+      "</checkbox-group>"
+    ],
+    "description": "创建一个 checkbox 复选框组"
+  },
+  "radio单选框": {
+    "prefix": "radio",
+    "body": [
+      "<radio-group bindchange=\"${1:onChange}\">",
+      "  <label wx:for=\"{{${2:items}}}\" wx:key=\"value\">",
+      "    <radio value=\"{{item.value}}\" checked=\"{{item.checked}}\" />",
+      "    {{item.name}}",
+      "  </label>",
+      "</radio-group>"
+    ],
+    "description": "创建一个 radio 单选框组"
+  },
+  "picker选择器": {
+    "prefix": "picker",
+    "body": [
+      "<picker range=\"{{${1:array}}}\" value=\"{{${2:index}}}\" bindchange=\"${3:onChange}\">",
+      "  <view>当前选择：{{array[index]}}</view>",
+      "</picker>"
+    ],
+    "description": "创建一个 picker 选择器"
+  },
+  "rich-text富文本": {
+    "prefix": "richtext",
+    "body": [
+      "<rich-text nodes=\"{{${1:html}}}\"></rich-text>"
+    ],
+    "description": "创建一个 rich-text 富文本组件"
+  },
+  "icon图标": {
+    "prefix": "icon",
+    "body": [
+      "<icon type=\"${1:success}\" size=\"${2:23}\" color=\"${3:#09BB07}\" />"
+    ],
+    "description": "创建一个 icon 图标组件"
+  },
+  "progress进度条": {
+    "prefix": "progress",
+    "body": [
+      "<progress percent=\"${1:20}\" show-info=\"{{${2:true}}}\" />"
+    ],
+    "description": "创建一个 progress 进度条组件"
+  },
+  "完整页面模板": {
+    "prefix": "page",
+    "body": [
+      "<view class=\"${1:page}-container\">",
+      "  <view class=\"header\">",
+      "    ${2:页面头部}",
+      "  </view>",
+      "",
+      "  <view class=\"content\">",
+      "    $0",
+      "  </view>",
+      "",
+      "  <view class=\"footer\">",
+      "    ${3:页面底部}",
+      "  </view>",
+      "</view>"
+    ],
+    "description": "完整的 WXML 页面模板"
+  },
+  "卡片布局": {
+    "prefix": "card",
+    "body": [
+      "<view class=\"card\">",
+      "  <view class=\"card-header\">",
+      "    ${1:卡片标题}",
+      "  </view>",
+      "  <view class=\"card-body\">",
+      "    $0",
+      "  </view>",
+      "  <view class=\"card-footer\">",
+      "    ${2:卡片底部}",
+      "  </view>",
+      "</view>"
+    ],
+    "description": "卡片式布局模板"
+  },
+  "flex布局容器": {
+    "prefix": "flex",
+    "body": [
+      "<view style=\"display: flex; flex-direction: ${1:row}; justify-content: ${2:center}; align-items: ${3:center};\">",
+      "  $0",
+      "</view>"
+    ],
+    "description": "Flex 布局容器"
+  }
+}

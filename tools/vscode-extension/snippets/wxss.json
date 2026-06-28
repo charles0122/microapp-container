@@ -1,0 +1,221 @@
+{
+  "flex布局": {
+    "prefix": "flex",
+    "body": [
+      "display: flex;",
+      "flex-direction: ${1:row};",
+      "justify-content: ${2:center};",
+      "align-items: ${3:center};"
+    ],
+    "description": "Flex 布局基本属性"
+  },
+  "flex-center": {
+    "prefix": "flexcenter",
+    "body": [
+      "display: flex;",
+      "justify-content: center;",
+      "align-items: center;"
+    ],
+    "description": "Flex 水平垂直居中"
+  },
+  "flex-column": {
+    "prefix": "flexcol",
+    "body": [
+      "display: flex;",
+      "flex-direction: column;"
+    ],
+    "description": "Flex 纵向布局"
+  },
+  "绝对定位居中": {
+    "prefix": "absolutecenter",
+    "body": [
+      "position: absolute;",
+      "top: 50%;",
+      "left: 50%;",
+      "transform: translate(-50%, -50%);"
+    ],
+    "description": "绝对定位水平垂直居中"
+  },
+  "单行文本省略": {
+    "prefix": "ellipsis",
+    "body": [
+      "overflow: hidden;",
+      "text-overflow: ellipsis;",
+      "white-space: nowrap;"
+    ],
+    "description": "单行文本溢出省略"
+  },
+  "多行文本省略": {
+    "prefix": "ellipsismulti",
+    "body": [
+      "overflow: hidden;",
+      "text-overflow: ellipsis;",
+      "display: -webkit-box;",
+      "-webkit-line-clamp: ${1:2};",
+      "-webkit-box-orient: vertical;"
+    ],
+    "description": "多行文本溢出省略"
+  },
+  "边框": {
+    "prefix": "border",
+    "body": [
+      "border: ${1:1rpx} solid ${2:#e5e5e5};"
+    ],
+    "description": "边框样式"
+  },
+  "圆角": {
+    "prefix": "radius",
+    "body": [
+      "border-radius: ${1:10rpx};"
+    ],
+    "description": "圆角"
+  },
+  "阴影": {
+    "prefix": "shadow",
+    "body": [
+      "box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);"
+    ],
+    "description": "盒子阴影"
+  },
+  "文字大小": {
+    "prefix": "fs",
+    "body": [
+      "font-size: ${1:28rpx};"
+    ],
+    "description": "字体大小"
+  },
+  "文字颜色": {
+    "prefix": "fc",
+    "body": [
+      "color: ${1:#333};"
+    ],
+    "description": "文字颜色"
+  },
+  "背景颜色": {
+    "prefix": "bg",
+    "body": [
+      "background-color: ${1:#fff};"
+    ],
+    "description": "背景颜色"
+  },
+  "外边距": {
+    "prefix": "m",
+    "body": [
+      "margin: ${1:0};"
+    ],
+    "description": "外边距"
+  },
+  "内边距": {
+    "prefix": "p",
+    "body": [
+      "padding: ${1:0};"
+    ],
+    "description": "内边距"
+  },
+  "宽度高度": {
+    "prefix": "wh",
+    "body": [
+      "width: ${1:100%};",
+      "height: ${2:100rpx};"
+    ],
+    "description": "宽度和高度"
+  },
+  "页面容器": {
+    "prefix": "page",
+    "body": [
+      ".page-container {",
+      "  min-height: 100vh;",
+      "  background-color: #f5f5f5;",
+      "  padding: 20rpx;",
+      "  box-sizing: border-box;",
+      "}"
+    ],
+    "description": "页面容器样式"
+  },
+  "卡片样式": {
+    "prefix": "card",
+    "body": [
+      ".card {",
+      "  background-color: #fff;",
+      "  border-radius: 16rpx;",
+      "  padding: 30rpx;",
+      "  margin-bottom: 20rpx;",
+      "  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);",
+      "}"
+    ],
+    "description": "卡片样式"
+  },
+  "按钮样式": {
+    "prefix": "btn",
+    "body": [
+      ".btn {",
+      "  display: flex;",
+      "  justify-content: center;",
+      "  align-items: center;",
+      "  width: 100%;",
+      "  height: 88rpx;",
+      "  border-radius: 44rpx;",
+      "  background-color: #07c160;",
+      "  color: #fff;",
+      "  font-size: 32rpx;",
+      "}"
+    ],
+    "description": "按钮样式"
+  },
+  "行布局": {
+    "prefix": "row",
+    "body": [
+      ".row {",
+      "  display: flex;",
+      "  flex-direction: row;",
+      "  align-items: center;",
+      "}"
+    ],
+    "description": "行布局"
+  },
+  "列布局": {
+    "prefix": "col",
+    "body": [
+      ".col {",
+      "  display: flex;",
+      "  flex-direction: column;",
+      "}"
+    ],
+    "description": "列布局"
+  },
+  "文字居中": {
+    "prefix": "tac",
+    "body": [
+      "text-align: center;"
+    ],
+    "description": "文字居中对齐"
+  },
+  "字体粗细": {
+    "prefix": "fw",
+    "body": [
+      "font-weight: ${1:500};"
+    ],
+    "description": "字体粗细"
+  },
+  "行高": {
+    "prefix": "lh",
+    "body": [
+      "line-height: ${1:1.5};"
+    ],
+    "description": "行高"
+  },
+  "隐藏元素": {
+    "prefix": "hide",
+    "body": [
+      "display: none;"
+    ],
+    "description": "隐藏元素"
+  },
+  "溢出隐藏": {
+    "prefix": "oh",
+    "body": [
+      "overflow: hidden;"
+    ],
+    "description": "溢出隐藏"
+  }
+}

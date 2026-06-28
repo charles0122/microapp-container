@@ -1,0 +1,23 @@
+name: microapp_flutter_demo
+description: MicroApp Flutter SDK 示例应用 - 展示如何集成小程序容器SDK
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.2
+  microapp_flutter:
+    path: ../../packages/sdk-flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true

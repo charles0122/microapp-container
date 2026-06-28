@@ -1,0 +1,348 @@
+{
+  "version": "1.0.0",
+  "components": {
+    "view": {
+      "name": "view",
+      "type": "container",
+      "props": {
+        "hidden": "Bool",
+        "class": "String",
+        "style": "String",
+        "id": "String"
+      },
+      "events": ["tap", "longpress", "touchstart", "touchmove", "touchend"]
+    },
+    "text": {
+      "name": "text",
+      "type": "text",
+      "props": {
+        "selectable": "Bool",
+        "space": "String",
+        "decode": "Bool",
+        "class": "String",
+        "style": "String",
+        "id": "String"
+      },
+      "events": []
+    },
+    "button": {
+      "name": "button",
+      "type": "button",
+      "props": {
+        "size": "String",
+        "type": "String",
+        "plain": "Bool",
+        "disabled": "Bool",
+        "loading": "Bool",
+        "class": "String",
+        "style": "String",
+        "id": "String"
+      },
+      "events": ["tap"]
+    },
+    "image": {
+      "name": "image",
+      "type": "image",
+      "props": {
+        "src": "String",
+        "mode": "String",
+        "lazy-load": "Bool",
+        "class": "String",
+        "style": "String",
+        "id": "String"
+      },
+      "events": ["tap", "load", "error"]
+    },
+    "input": {
+      "name": "input",
+      "type": "input",
+      "props": {
+        "type": "String",
+        "password": "Bool",
+        "placeholder": "String",
+        "disabled": "Bool",
+        "value": "String",
+        "class": "String",
+        "style": "String",
+        "id": "String"
+      },
+      "events": ["input", "focus", "blur", "confirm"]
+    },
+    "textarea": {
+      "name": "textarea",
+      "type": "textarea",
+      "props": {
+        "value": "String",
+        "placeholder": "String",
+        "disabled": "Bool",
+        "maxlength": "Int",
+        "auto-height": "Bool",
+        "class": "String",
+        "style": "String",
+        "id": "String"
+      },
+      "events": ["input", "focus", "blur", "confirm"]
+    },
+    "checkbox": {
+      "name": "checkbox",
+      "type": "checkbox",
+      "props": {
+        "value": "String",
+        "checked": "Bool",
+        "disabled": "Bool",
+        "color": "String",
+        "class": "String",
+        "style": "String",
+        "id": "String"
+      },
+      "events": ["change"]
+    },
+    "switch": {
+      "name": "switch",
+      "type": "switch",
+      "props": {
+        "checked": "Bool",
+        "disabled": "Bool",
+        "color": "String",
+        "class": "String",
+        "style": "String",
+        "id": "String"
+      },
+      "events": ["change"]
+    },
+    "radio": {
+      "name": "radio",
+      "type": "radio",
+      "props": {
+        "value": "String",
+        "checked": "Bool",
+        "disabled": "Bool",
+        "color": "String",
+        "class": "String",
+        "style": "String",
+        "id": "String"
+      },
+      "events": ["change"]
+    },
+    "radio-group": {
+      "name": "radio-group",
+      "type": "radiogroup",
+      "props": {
+        "value": "String",
+        "class": "String",
+        "style": "String",
+        "id": "String"
+      },
+      "events": ["change"]
+    },
+    "scroll-view": {
+      "name": "scroll-view",
+      "type": "scrollview",
+      "props": {
+        "scroll-x": "Bool",
+        "scroll-y": "Bool",
+        "upper-threshold": "Int",
+        "lower-threshold": "Int",
+        "scroll-top": "Int",
+        "scroll-left": "Int",
+        "scroll-into-view": "String",
+        "enable-back-to-top": "Bool",
+        " refresher-enabled": "Bool",
+        "refresher-triggered": "Bool",
+        "class": "String",
+        "style": "String",
+        "id": "String"
+      },
+      "events": ["scrolltoupper", "scrolltolower", "scroll"]
+    },
+    "swiper": {
+      "name": "swiper",
+      "type": "swiper",
+      "props": {
+        "indicator-dots": "Bool",
+        "indicator-color": "String",
+        "indicator-active-color": "String",
+        "autoplay": "Bool",
+        "current": "Int",
+        "interval": "Int",
+        "duration": "Int",
+        "circular": "Bool",
+        "vertical": "Bool",
+        "previous-margin": "String",
+        "next-margin": "String",
+        "display-multiple-items": "Int",
+        "class": "String",
+        "style": "String",
+        "id": "String"
+      },
+      "events": ["transition", "animationfinish"]
+    },
+    "swiper-item": {
+      "name": "swiper-item",
+      "type": "swiperitem",
+      "props": {
+        "item-id": "String"
+      },
+      "events": []
+    },
+    "navigator": {
+      "name": "navigator",
+      "type": "navigator",
+      "props": {
+        "url": "String",
+        "open-type": "String",
+        "delta": "Int",
+        "class": "String",
+        "style": "String",
+        "id": "String"
+      },
+      "events": []
+    },
+    "icon": {
+      "name": "icon",
+      "type": "icon",
+      "props": {
+        "type": "String",
+        "size": "String",
+        "color": "String",
+        "class": "String",
+        "style": "String",
+        "id": "String"
+      },
+      "events": []
+    },
+    "progress": {
+      "name": "progress",
+      "type": "progress",
+      "props": {
+        "percent": "Int",
+        "show-info": "Bool",
+        "stroke-width": "String",
+        "color": "String",
+        "background-color": "String",
+        "active-color": "String",
+        "active": "Bool",
+        "class": "String",
+        "style": "String",
+        "id": "String"
+      },
+      "events": []
+    },
+    "block": {
+      "name": "block",
+      "type": "block",
+      "props": {
+        "wx:if": "String",
+        "wx:elif": "String",
+        "wx:else": "Bool",
+        "wx:for": "String",
+        "wx:for-item": "String",
+        "wx:for-index": "String",
+        "wx:key": "String"
+      },
+      "events": []
+    },
+    "template": {
+      "name": "template",
+      "type": "template",
+      "props": {
+        "name": "String",
+        "is": "String",
+        "data": "Object"
+      },
+      "events": []
+    },
+    "slot": {
+      "name": "slot",
+      "type": "slot",
+      "props": {
+        "name": "String"
+      },
+      "events": []
+    }
+  },
+  "events": {
+    "tap": {
+      "type": "tap",
+      "bubbles": true
+    },
+    "longpress": {
+      "type": "longpress",
+      "bubbles": true
+    },
+    "touchstart": {
+      "type": "touchstart",
+      "bubbles": true
+    },
+    "touchmove": {
+      "type": "touchmove",
+      "bubbles": true
+    },
+    "touchend": {
+      "type": "touchend",
+      "bubbles": true
+    },
+    "touchcancel": {
+      "type": "touchcancel",
+      "bubbles": true
+    },
+    "input": {
+      "type": "input",
+      "bubbles": true
+    },
+    "change": {
+      "type": "change",
+      "bubbles": true
+    },
+    "focus": {
+      "type": "focus",
+      "bubbles": true
+    },
+    "blur": {
+      "type": "blur",
+      "bubbles": true
+    },
+    "confirm": {
+      "type": "confirm",
+      "bubbles": true
+    },
+    "scrolltoupper": {
+      "type": "scrolltoupper",
+      "bubbles": false
+    },
+    "scrolltolower": {
+      "type": "scrolltolower",
+      "bubbles": false
+    }
+  },
+  "directives": {
+    "wx:if": {
+      "type": "conditional",
+      "description": "条件渲染"
+    },
+    "wx:elif": {
+      "type": "conditional",
+      "description": "条件渲染"
+    },
+    "wx:else": {
+      "type": "conditional",
+      "description": "条件渲染"
+    },
+    "wx:for": {
+      "type": "list",
+      "description": "列表渲染"
+    },
+    "wx:for-item": {
+      "type": "list",
+      "description": "列表渲染项名称"
+    },
+    "wx:for-index": {
+      "type": "list",
+      "description": "列表渲染索引名称"
+    },
+    "wx:key": {
+      "type": "list",
+      "description": "列表渲染唯一标识"
+    }
+  }
+}

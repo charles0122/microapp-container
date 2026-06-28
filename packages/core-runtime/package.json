@@ -1,0 +1,36 @@
+{
+  "name": "@microapp/core-runtime",
+  "version": "1.0.0",
+  "description": "Core runtime for MicroApp Container SDK - JavaScript engine and rendering engine",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "test": "jest",
+    "test:coverage": "jest --coverage"
+  },
+  "keywords": [
+    "microapp",
+    "runtime",
+    "sdk",
+    "javascript-engine",
+    "mini-program"
+  ],
+  "author": "MicroApp Container Team",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@microapp/shared-types": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "typescript": "^5.0.0",
+    "jest": "^29.0.0",
+    "@types/jest": "^29.0.0",
+    "ts-jest": "^29.0.0"
+  },
+  "files": [
+    "dist",
+    "src"
+  ]
+}

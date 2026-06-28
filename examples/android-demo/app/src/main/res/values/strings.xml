@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">MicroApp Demo</string>
+    <string name="home">首页</string>
+    <string name="store">小程序</string>
+    <string name="profile">我的</string>
+    <string name="welcome_title">欢迎使用 MicroApp</string>
+    <string name="welcome_subtitle">发现更多精彩小程序</string>
+    <string name="quick_entry">快捷入口</string>
+    <string name="todo_app">待办清单</string>
+    <string name="weather">天气预报</string>
+    <string name="calculator">计算器</string>
+    <string name="notes">便签笔记</string>
+    <string name="recent_used">最近使用</string>
+    <string name="app_store">小程序商店</string>
+    <string name="search_hint">搜索小程序</string>
+    <string name="all">全部</string>
+    <string name="tools">工具</string>
+    <string name="life">生活</string>
+    <string name="entertainment">娱乐</string>
+    <string name="social">社交</string>
+    <string name="user_name">用户昵称</string>
+    <string name="user_id">ID: 100001</string>
+    <string name="settings">设置</string>
+    <string name="clear_cache">清除缓存</string>
+    <string name="about">关于我们</string>
+    <string name="feedback">意见反馈</string>
+    <string name="version">版本号</string>
+    <string name="cache_cleared">缓存已清除</string>
+    <string name="coming_soon">功能开发中</string>
+</resources>
