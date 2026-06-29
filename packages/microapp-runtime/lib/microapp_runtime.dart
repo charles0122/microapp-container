@@ -3,6 +3,9 @@
 /// 小程序运行时引擎，提供 WXML 渲染、JS 执行和完整的小程序支持
 library microapp_runtime;
 
+// ============ 运行时核心 ============
+export 'src/runtime/microapp_runtime.dart';
+
 // ============ 渲染引擎 ============
 export 'src/rendering/wxml_parser.dart';
 export 'src/rendering/virtual_dom.dart';

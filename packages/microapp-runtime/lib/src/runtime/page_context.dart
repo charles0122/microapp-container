@@ -1,347 +1,278 @@
-import 'package:flutter/material.dart';
-import '../rendering/wxml_parser.dart';
-import '../rendering/virtual_dom.dart';
-import '../rendering/style_parser.dart';
-import '../rendering/data_binding.dart';
-import '../rendering/event_dispatcher.dart';
-import '../rendering/component_mapper.dart';
+import 'package:flutter/foundation.dart';
 import '../js_engine/js_engine.dart';
-import 'app_context.dart';
+import '../rendering/wxml_parser.dart';
+import '../rendering/component_mapper.dart';
 
-/// Page 上下文
-/// 单个小程序页面的上下文
+/// 页面上下文
+/// 管理页面的数据、生命周期和渲染
 class PageContext {
-  /// Page 实例 ID
-  final String id;
-  
-  /// 页面路径
+  /// 页面 ID
   final String pagePath;
-  
-  /// 页面 URL
-  final String url;
-  
-  /// 所属 App 上下文
-  final AppContext appContext;
-  
+
+  /// 页面名称
+  final String pageName;
+
+  /// WXML 内容
+  final String wxml;
+
+  /// WXSS 内容
+  final String wxss;
+
+  /// JSON 配置
+  final Map<String, dynamic> json;
+
+  /// JS 引擎
+  final QuickJsEngine jsEngine;
+
   /// 页面数据
-  final Map<String, dynamic> data = {};
-  
-  /// 页面配置
-  final Map<String, dynamic> config = {};
-  
-  /// 页面路由信息
-  final Map<String, dynamic> routeInfo = {};
-  
+  Map<String, dynamic> _data = {};
+
+  /// 页面实例
+  dynamic _pageInstance;
+
+  /// 是否已加载
+  bool _loaded = false;
+
+  /// 生命周期状态
+  bool _onLoadCalled = false;
+  bool _onReadyCalled = false;
+  bool _onShowCalled = false;
+  bool _onHideCalled = false;
+
+  /// 数据变化监听器
+  final List<VoidCallback> _dataListeners = [];
+
   /// WXML 解析器
-  late final WxmlParser _parser;
-  
-  /// 样式计算器
-  late final StyleCalculator _styleCalculator;
-  
-  /// 数据绑定
-  late final DataBinding _dataBinding;
-  
-  /// 事件分发器
-  late final EventDispatcher _eventDispatcher;
-  
-  /// 页面生命周期状态
-  PageLifecycleState lifecycleState = PageLifecycleState.unmounted;
-  
-  /// 页面事件处理器
-  final Map<String, String> _eventBindings = {};
-  
-  /// 页面方法
-  final Map<String, Function> _pageMethods = {};
-  
-  /// JS 上下文
-  late final JsContext _jsContext;
-  
-  /// 当前 VDOM
-  VNode? _currentVDom;
-  
+  final WxmlParser _wxmlParser = WxmlParser();
+
+  /// 构造函数
   PageContext({
-    required this.id,
     required this.pagePath,
-    required this.appContext,
-    String? url,
-  }) : url = url ?? pagePath {
-    _parser = WxmlParser();
-    _styleCalculator = StyleCalculator(globalStyles: appContext.globalStyles);
-    _dataBinding = DataBinding(scope: data, globalScope: appContext.globalData);
-    _eventDispatcher = EventDispatcher();
-    _jsContext = JsContext(id: id, engine: appContext.jsEngine);
-  }
-  
+    required this.pageName,
+    required this.wxml,
+    required this.wxss,
+    required this.jsEngine,
+    this.json = const {},
+  });
+
   /// 初始化页面
-  Future<void> initialize({
-    required String wxml,
-    String? wxss,
-    String? js,
-  }) async {
-    lifecycleState = PageLifecycleState.loading;
-    
-    // 注册组件
-    ComponentMapperRegistry.registerDefaultComponents();
-    
-    // 注册页面 API
-    _registerPageAPIs();
-    
-    // 执行页面脚本
-    if (js != null) {
-      await _jsContext.initialize();
-      await _jsContext.evaluate(js);
+  Future<void> initialize() async {
+    if (_loaded) return;
+
+    // 初始化 JS 引擎
+    await jsEngine.initialize();
+
+    // 注册页面实例
+    _pageInstance = _createPageInstance();
+    await jsEngine.setGlobalProperty('Page', (Map<String, dynamic> config) {
+      return _registerPage(config);
+    });
+
+    // 注册 App
+    await jsEngine.setGlobalProperty('getApp', () => _getApp());
+
+    _loaded = true;
+  }
+
+  /// 创建页面实例
+  dynamic _createPageInstance() {
+    return PageInstance(this);
+  }
+
+  /// 注册页面配置
+  dynamic _registerPage(Map<String, dynamic> config) {
+    // 获取生命周期方法
+    final onLoad = config['onLoad'];
+    final onShow = config['onShow'];
+    final onReady = config['onReady'];
+    final onHide = config['onHide'];
+    final onUnload = config['onUnload'];
+
+    // 获取初始数据
+    if (config.containsKey('data')) {
+      _data = Map<String, dynamic>.from(config['data']);
     }
-    
-    // 调用 onLoad
-    _callLifecycleHook('onLoad', routeInfo);
-    
-    lifecycleState = PageLifecycleState.ready;
+
+    // 创建页面实例
+    _pageInstance = {
+      'data': _data,
+      'setData': (Map<String, dynamic> newData) => _setData(newData),
+      'onLoad': onLoad,
+      'onShow': onShow,
+      'onReady': onReady,
+      'onHide': onHide,
+      'onUnload': onUnload,
+      'selectComponent': (String selector) => _selectComponent(selector),
+      'createSelectorQuery': () => _createSelectorQuery(),
+    };
+
+    return _pageInstance;
   }
-  
-  /// 注册页面 API
-  void _registerPageAPIs() {
-    // 页面数据操作
-    _pageMethods['setData'] = _setData;
-    _pageMethods['getData'] = _getData;
-    
-    // 页面导航
-    _pageMethods['navigateTo'] = appContext.navigation.navigateTo;
-    _pageMethods['redirectTo'] = appContext.navigation.redirectTo;
-    _pageMethods['navigateBack'] = appContext.navigation.navigateBack;
-    _pageMethods['reLaunch'] = appContext.navigation.reLaunch;
-    _pageMethods['switchTab'] = appContext.navigation.switchTab;
-    
-    // 样式计算
-    _pageMethods['createSelectorQuery'] = _createSelectorQuery;
-    
-    // 事件处理
-    _pageMethods['on'] = _onEvent;
-    _pageMethods['off'] = _offEvent;
-    _pageMethods['emit'] = _emitEvent;
+
+  /// 获取 App 实例
+  dynamic _getApp() {
+    // 简化实现，返回全局对象
+    return {};
   }
-  
+
   /// 设置数据
   void _setData(Map<String, dynamic> newData) {
-    _updateData(newData);
+    // 深度合并数据
+    _mergeData(_data, newData);
+
+    // 通知监听器
+    _notifyDataListeners();
   }
-  
-  void _updateData(Map<String, dynamic> newData) {
-    // 递归更新数据
-    _updateDataRecursive(data, newData);
-    
-    // 触发重新渲染
-    _dataBinding.updateScope(newData);
-  }
-  
-  void _updateDataRecursive(Map<String, dynamic> target, Map<String, dynamic> source) {
-    for (final entry in source.entries) {
-      if (entry.value is Map && target[entry.key] is Map) {
-        _updateDataRecursive(
-          target[entry.key] as Map<String, dynamic>,
-          entry.value as Map<String, dynamic>,
+
+  /// 合并数据
+  void _mergeData(Map<String, dynamic> target, Map<String, dynamic> source) {
+    for (final key in source.keys) {
+      if (source[key] is Map && target[key] is Map) {
+        _mergeData(
+          target[key] as Map<String, dynamic>,
+          source[key] as Map<String, dynamic>,
         );
       } else {
-        target[entry.key] = entry.value;
+        target[key] = source[key];
       }
     }
   }
-  
-  /// 获取数据
-  dynamic _getData(String key) {
-    return data[key];
+
+  /// 通知数据监听器
+  void _notifyDataListeners() {
+    for (final listener in _dataListeners) {
+      listener();
+    }
   }
-  
-  /// 创建选择器查询
-  Map<String, dynamic> _createSelectorQuery() {
+
+  /// 添加数据监听器
+  void addDataListener(VoidCallback listener) {
+    _dataListeners.add(listener);
+  }
+
+  /// 移除数据监听器
+  void removeDataListener(VoidCallback listener) {
+    _dataListeners.remove(listener);
+  }
+
+  /// 执行 onLoad
+  Future<void> onLoad([Map<String, dynamic>? options]) async {
+    if (_onLoadCalled) return;
+    _onLoadCalled = true;
+
+    if (_pageInstance is Map) {
+      final onLoad = _pageInstance['onLoad'];
+      if (onLoad is Function) {
+        await Function.apply(onLoad, [options ?? {}]);
+      }
+    }
+  }
+
+  /// 执行 onShow
+  Future<void> onShow() async {
+    if (_onHideCalled) {
+      // 页面从隐藏状态恢复
+    }
+    _onShowCalled = true;
+
+    if (_pageInstance is Map) {
+      final onShow = _pageInstance['onShow'];
+      if (onShow is Function) {
+        await onShow();
+      }
+    }
+  }
+
+  /// 执行 onReady
+  Future<void> onReady() async {
+    if (_onReadyCalled) return;
+    _onReadyCalled = true;
+
+    if (_pageInstance is Map) {
+      final onReady = _pageInstance['onReady'];
+      if (onReady is Function) {
+        await onReady();
+      }
+    }
+  }
+
+  /// 执行 onHide
+  Future<void> onHide() async {
+    _onHideCalled = true;
+
+    if (_pageInstance is Map) {
+      final onHide = _pageInstance['onHide'];
+      if (onHide is Function) {
+        await onHide();
+      }
+    }
+  }
+
+  /// 执行 onUnload
+  Future<void> onUnload() async {
+    if (_pageInstance is Map) {
+      final onUnload = _pageInstance['onUnload'];
+      if (onUnload is Function) {
+        await onUnload();
+      }
+    }
+
+    // 清理资源
+    _dataListeners.clear();
+    _data.clear();
+  }
+
+  /// 选择组件
+  dynamic _selectComponent(String selector) {
+    // 简化实现
     return {
-      'select': (String selector) => _querySelector(selector),
-      'selectAll': (String selector) => _querySelectorAll(selector),
+      'dataset': {},
+      'id': '',
     };
   }
-  
-  Map<String, dynamic>? _querySelector(String selector) {
-    // 查询单个节点
-    return null;
+
+  /// 创建选择器查询
+  dynamic _createSelectorQuery() {
+    // 简化实现
+    return {
+      'select': (String selector) => _selectComponent(selector),
+      'selectAll': (String selector) => [],
+      'selectViewport': () => {},
+    };
   }
-  
-  List<Map<String, dynamic>> _querySelectorAll(String selector) {
-    // 查询所有匹配的节点
-    return [];
+
+  /// 解析 WXML
+  dynamic parseWxml() {
+    return _wxmlParser.parse(wxml);
   }
-  
-  /// 注册事件
-  void _onEvent(String eventName, String handlerName) {
-    _eventBindings[eventName] = handlerName;
-    _eventDispatcher.bind(eventName, handlerName);
-  }
-  
-  /// 注销事件
-  void _offEvent(String eventName, [String? handlerName]) {
-    if (handlerName != null) {
-      _eventDispatcher.unbind(eventName);
-    } else {
-      _eventDispatcher.unbind(eventName);
-    }
-  }
-  
-  /// 触发事件
-  void _emitEvent(String eventName, [Map<String, dynamic>? data]) {
-    final event = MpEvent(
-      type: eventName,
-      targetId: id,
-      currentTargetId: id,
-      detail: data ?? {},
-    );
-    _eventDispatcher.dispatch(event);
-  }
-  
-  /// 调用页面方法
-  dynamic callMethod(String name, [List<dynamic>? args]) {
-    final method = _pageMethods[name];
-    if (method != null) {
-      return Function.apply(method, args ?? []);
-    }
-    return _jsContext.callMethod(name, args);
-  }
-  
-  /// 检查方法是否存在
-  bool hasMethod(String name) {
-    return _pageMethods.containsKey(name) || _jsContext.methods.has(name);
-  }
-  
-  /// 解析 WXML 为 VDOM
-  VNode parseWxml(String wxml) {
-    final ast = _parser.parse(wxml);
-    return _wxmlToVdom(ast);
-  }
-  
-  /// 将 WXML AST 转换为 VDOM
-  VNode _wxmlToVdom(WxmlNode node) {
-    if (node is WxmlText) {
-      return VNode.text(node.textContent ?? '');
-    }
-    
-    if (node is WxmlInterpolation) {
-      final value = _dataBinding.evaluate(node.expression);
-      return VNode.text(value?.toString() ?? '');
-    }
-    
-    if (node is WxmlElement) {
-      // 解析样式
-      final className = node.attributes['class'] ?? '';
-      final inlineStyle = node.attributes['style'] ?? '';
-      final classes = className.split(' ').where((c) => c.isNotEmpty).toList();
-      final computedStyle = _styleCalculator.computeStyle(
-        classes: classes,
-        inlineStyle: inlineStyle,
-        elementAttrs: node.attributes,
-      );
-      
-      // 处理事件绑定
-      final attrs = Map<String, dynamic>.from(node.attributes);
-      attrs['style'] = computedStyle;
-      
-      // 提取事件绑定
-      final eventBindings = EventUtils.extractEventBindings(node.attributes);
-      for (final entry in eventBindings.entries) {
-        attrs['bind:${entry.value['eventName']}'] = entry.value['handlerName'];
-      }
-      
-      // 转换子节点
-      final children = node.children.map(_wxmlToVdom).toList();
-      
-      return VNode.element(
-        node.type,
-        attrs: attrs,
-        children: children,
-        key: node.attributes['id'],
-      );
-    }
-    
-    return VNode.element('view', children: []);
-  }
-  
-  /// 计算样式
-  Map<String, dynamic> computeStyle({
-    required List<String> classes,
-    String? inlineStyle,
-    Map<String, dynamic>? elementAttrs,
-  }) {
-    return _styleCalculator.computeStyle(
-      classes: classes,
-      inlineStyle: inlineStyle,
-      elementAttrs: elementAttrs,
-    );
-  }
-  
-  /// 评估数据绑定表达式
-  dynamic evaluateBinding(String expression) {
-    return _dataBinding.evaluate(expression);
-  }
-  
-  /// 处理事件
-  void handleEvent(MpEvent event) {
-    final handlerName = _eventBindings[event.type];
-    if (handlerName != null) {
-      callMethod(handlerName, [event]);
-    }
-  }
-  
-  /// 生命周期钩子：onLoad
-  void _callLifecycleHook(String hook, [dynamic data]) {
-    if (hasMethod(hook)) {
-      callMethod(hook, data != null ? [data] : []);
-    }
-  }
-  
-  /// 生命周期钩子：onReady
-  void onReady() {
-    lifecycleState = PageLifecycleState.ready;
-    _callLifecycleHook('onReady');
-  }
-  
-  /// 生命周期钩子：onShow
-  void onShow() {
-    lifecycleState = PageLifecycleState.visible;
-    _callLifecycleHook('onShow');
-  }
-  
-  /// 生命周期钩子：onHide
-  void onHide() {
-    lifecycleState = PageLifecycleState.inactive;
-    _callLifecycleHook('onHide');
-  }
-  
-  /// 生命周期钩子：onUnload
-  void onUnload() {
-    lifecycleState = PageLifecycleState.destroyed;
-    _callLifecycleHook('onUnload');
-    _eventDispatcher.clear();
-    _pageMethods.clear();
-    _eventBindings.clear();
-  }
-  
-  /// 获取当前 VDOM
-  VNode? get currentVDom => _currentVDom;
-  
-  /// 设置当前 VDOM
-  void setCurrentVDom(VNode vdom) {
-    _currentVDom = vdom;
-  }
-  
-  /// 清理资源
-  Future<void> dispose() async {
-    onUnload();
-    await _jsContext.dispose();
-  }
+
+  /// 获取页面数据
+  Map<String, dynamic> get data => _data;
+
+  /// 获取页面实例
+  dynamic get instance => _pageInstance;
+
+  /// 检查是否已加载
+  bool get isLoaded => _loaded;
+
+  /// 获取生命周期状态
+  bool get isOnLoadCalled => _onLoadCalled;
+  bool get isOnReadyCalled => _onReadyCalled;
+  bool get isOnShowCalled => _onShowCalled;
+  bool get isOnHideCalled => _onHideCalled;
 }
 
-/// 页面生命周期状态
-enum PageLifecycleState {
-  unmounted,
-  loading,
-  ready,
-  visible,
-  inactive,
-  destroyed,
+/// 页面实例
+class PageInstance {
+  final PageContext _context;
+
+  PageInstance(this._context);
+
+  /// 获取数据
+  Map<String, dynamic> get data => _context.data;
+
+  /// 设置数据
+  void setData(Map<String, dynamic> newData) {
+    _context._setData(newData);
+  }
 }

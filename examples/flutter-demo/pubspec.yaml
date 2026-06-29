@@ -1,18 +1,19 @@
-name: microapp_flutter_demo
-description: MicroApp Flutter SDK 示例应用 - 展示如何集成小程序容器SDK
-publish_to: 'none'
-version: 1.0.0+1
+name: todo_app_example
+description: A Flutter example demonstrating the MicroApp Runtime with a Todo app.
+version: 1.0.0
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
-  flutter: ">=3.10.0"
+  sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.2
-  microapp_flutter:
-    path: ../../packages/sdk-flutter
+
+  # MicroApp Runtime
+  microapp_runtime:
+    path: ../../packages/microapp-runtime
+
+  cupertino_icons: ^1.0.6
 
 dev_dependencies:
   flutter_test:
